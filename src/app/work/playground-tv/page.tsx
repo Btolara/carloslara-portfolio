@@ -5,6 +5,7 @@ import { playground } from "@/lib/cases";
 export const metadata: Metadata = {
   title: "Playground TV | Carlos Lara",
   description: playground.anchor,
+  robots: { index: false, follow: false },
 };
 
 export default function Page() {
