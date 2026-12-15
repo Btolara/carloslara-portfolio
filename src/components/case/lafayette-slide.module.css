@@ -18,7 +18,8 @@
   height: 720px;
   background: #fff;
   color: #262626;
-  font-family: var(--font-tasa), Helvetica, Arial, sans-serif;
+  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
+  letter-spacing: -0.025em;
   transform-origin: top left;
   overflow: hidden;
 }
@@ -30,7 +31,7 @@
 .topline {
   left: 68px;
   top: 94px;
-  font-size: 18px;
+  font-size: 19.2px;
   color: #6b6862;
 }
 
@@ -39,11 +40,10 @@
   top: 142px;
   margin: 0;
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 62px;
-  line-height: 80px;
-  font-weight: 588;
-  letter-spacing: -0.015em;
-  color: #262626;
+  font-size: 66.5px;
+  line-height: 79.8px;
+  font-weight: 800;
+  color: #26262b;
 }
 
 .subtitle {
@@ -51,25 +51,26 @@
   top: 306px;
   margin: 0;
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 30px;
-  line-height: 40px;
+  font-size: 36.3px;
+  line-height: 43.5px;
   font-style: italic;
-  font-weight: 450;
-  color: #4a4944;
+  font-weight: 400;
+  color: #404040;
 }
 
 .body {
   left: 96px;
-  width: 590px;
   margin: 0;
-  font-size: 18px;
-  line-height: 24px;
+  white-space: nowrap;
+  font-size: 19.2px;
+  line-height: 24.3px;
+  font-weight: 400;
   color: #3a3935;
 }
 
 .stat {
   top: 638px;
-  font-size: 18px;
+  font-size: 19.2px;
   color: #d92b2b;
 }
 
@@ -295,5 +296,62 @@
   .track,
   .dot {
     animation: none;
+  }
+}
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+  background: #dcdad5;
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+}
+
+.fadeA {
+  animation: xa 9s ease-in-out infinite;
+}
+
+.fadeB {
+  animation: xb 9s ease-in-out infinite;
+}
+
+@keyframes xa {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes xb {
+  0%,
+  40% {
+    opacity: 0;
+  }
+  50%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fadeA,
+  .fadeB {
+    animation: none;
+  }
+  .fadeB {
+    opacity: 0;
   }
 }

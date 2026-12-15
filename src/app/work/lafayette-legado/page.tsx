@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Montserrat, TASA_Explorer } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import LafayetteSlide from "@/components/case/LafayetteSlide";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
-});
-
-const tasa = TASA_Explorer({
-  variable: "--font-tasa",
-  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className={`${montserrat.variable} ${tasa.variable} min-h-screen bg-white`}>
+    <main className={`${montserrat.variable} min-h-screen bg-white`}>
       <LafayetteSlide />
     </main>
   );

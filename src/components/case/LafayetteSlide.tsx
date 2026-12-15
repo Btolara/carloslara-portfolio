@@ -164,14 +164,21 @@ export default function LafayetteSlide() {
           <p className={`${s.abs} ${s.subtitle}`}>“A legacy we weave together”</p>
 
           <p className={`${s.abs} ${s.body}`} style={{ top: 380 }}>
-            A legacy that goes back more than 80 years, and that everyone in the production chain keeps weaving,
-            from the first supplier to the final buyer.
+            A legacy that goes back more than 80 years, and that everyone
+            <br />
+            in the production chain keeps weaving, from the first supplier to
+            <br />
+            the final buyer.
           </p>
           <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
-            My role: concept, art direction of the campaign and creation of the pieces for each platform.
+            My role: concept, art direction of the campaign and creation of
+            <br />
+            the pieces for each platform.
           </p>
           <p className={`${s.abs} ${s.body}`} style={{ top: 551 }}>
-            Ran as paid social on Meta across several Latin American markets, and on Google Ads.
+            Ran as paid social on Meta across several Latin American
+            <br />
+            markets, and on Google Ads.
           </p>
 
           <div className={`${s.abs} ${s.stat}`} style={{ left: 96 }}>14 countries</div>
@@ -181,38 +188,44 @@ export default function LafayetteSlide() {
           {/* Panel 1: testimonial videos */}
           <div className={s.panel} style={panelStyle(0)}>
             <div className={s.label} style={{ left: 718, top: 134 }}>
-              Videos testimonios personas involucradas en el proceso
+              Testimonial videos with the people involved in the process
             </div>
-            <div className={`${s.ph} ${s.card}`} style={{ left: 705, top: 196, width: 162, height: 294 }}>
-              Testimonial frame
+            <div className={`${s.photo} ${s.card}`} style={{ left: 705, top: 196, width: 162, height: 294 }}>
+              <Image src="/work/lafayette-legado/testimonial-giovanny.jpg" alt="Testimonial video frame: Giovanny Acosta, Supply Chain Deputy Manager" fill sizes="200px" style={{ objectFit: "cover" }} />
             </div>
-            <div className={`${s.ph} ${s.card}`} style={{ left: 881, top: 186, width: 181, height: 330, zIndex: 2 }}>
-              Testimonial frame
+            <div className={`${s.photo} ${s.card}`} style={{ left: 881, top: 186, width: 181, height: 330, zIndex: 2 }}>
+              <Image src="/work/lafayette-legado/testimonial-blanca.jpg" alt="Testimonial video frame: Blanca Ruth Duero, store manager" fill sizes="220px" style={{ objectFit: "cover" }} />
             </div>
-            <div className={`${s.ph} ${s.card}`} style={{ left: 1076, top: 201, width: 162, height: 294 }}>
-              Testimonial frame
+            <div className={`${s.photo} ${s.card}`} style={{ left: 1076, top: 201, width: 162, height: 294 }}>
+              <Image src="/work/lafayette-legado/process-machine.jpg" alt="Video frame: two Lafayette team members checking a textile machine" fill sizes="200px" style={{ objectFit: "cover" }} />
             </div>
           </div>
 
           {/* Panel 2: process video */}
           <div className={s.panel} style={panelStyle(1)}>
             <div className={s.label} style={{ left: 719, top: 156 }}>
-              Videos testimonios procesos para meta y youtube
+              Process videos for Meta and YouTube
             </div>
             <a
-              className={`${s.ph} ${s.video}`}
+              className={`${s.photo} ${s.video}`}
               href="https://www.youtube.com/watch?v=d4xv4kJzzYo"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Watch the campaign video on YouTube"
             >
-              Video frame at 0:39. Click to watch on YouTube
+              <div className={`${s.fade} ${s.fadeA}`}>
+                <Image src="/work/lafayette-legado/process-innovation.jpg" alt="Video frame: innovation workshop with a whiteboard" fill sizes="500px" style={{ objectFit: "cover", objectPosition: "50% 22%" }} />
+              </div>
+              <div className={`${s.fade} ${s.fadeB}`}>
+                <Image src="/work/lafayette-legado/process-lab.jpg" alt="Video frame: textile assurance laboratory with a microscope" fill sizes="500px" style={{ objectFit: "cover", objectPosition: "50% 38%" }} />
+              </div>
             </a>
           </div>
 
           {/* Panel 3: Instagram carousels */}
           <div className={s.panel} style={panelStyle(2)}>
             <div className={s.label} style={{ left: 829, top: 104 }}>
-              Carruseles para instagram
+              Instagram carousels
             </div>
             <Post
               label="Instagram carousel mockup on product quality: five slides that advance slowly"
