@@ -7,7 +7,7 @@ import p from "./playground-slide.module.css";
 
 const STAGE_W = 1280;
 const STAGE_H = 734;
-const PANELS = 5;
+const PANELS = 4;
 const NEAR = 0.7;
 const ABOVE = 540;
 const BELOW = 540;
@@ -190,9 +190,9 @@ export default function PlaygroundSlide() {
             for Google Ads and Meta.
           </p>
           <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
-            Includes special-date pieces, launch ads and a Storyplai ad,
+            Includes special-date pieces, launch ads, a Storyplai ad
             <br />
-            plus the App Store art and an internal trading cards campaign.
+            and the art direction of the App Store listing.
           </p>
 
           <div className={p.stats}>
@@ -303,25 +303,6 @@ export default function PlaygroundSlide() {
             />
           </div>
 
-          {/* Panel 5: trading cards */}
-          <div className={s.panel} style={panelStyle(4)}>
-            <div className={s.label} style={{ left: 735, top: 190 }}>
-              Internal campaign: trading cards
-            </div>
-            <GoogleAd
-              src="/work/playground-campaigns/trading-cards.jpg"
-              alt="Trading cards of Playground TV team members drawn as superheroes, including a card for Carlos Lara, Art Director"
-              left={735}
-              top={236}
-              rotate={-2}
-              z={1}
-              plain
-              ratio={1400 / 736}
-            />
-            <div className={s.label} style={{ left: 735, top: 540 }}>
-              Each employee, a superhero.
-            </div>
-          </div>
         </div>
       </div>
     </section>
