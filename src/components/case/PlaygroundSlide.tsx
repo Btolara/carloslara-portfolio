@@ -7,7 +7,7 @@ import p from "./playground-slide.module.css";
 
 const STAGE_W = 1280;
 const STAGE_H = 734;
-const PANELS = 3;
+const PANELS = 5;
 const NEAR = 0.7;
 const ABOVE = 540;
 const BELOW = 540;
@@ -22,6 +22,7 @@ function GoogleAd({
   rotate,
   z,
   tag,
+  plain,
   ratio = 1200 / 628,
 }: {
   src: string;
@@ -31,13 +32,14 @@ function GoogleAd({
   rotate: number;
   z: number;
   tag?: string;
+  plain?: boolean;
   ratio?: number;
 }) {
   return (
     <div className={p.ad} style={{ left, top, transform: `rotate(${rotate}deg)`, zIndex: z }}>
       <div className={p.adImg} style={{ aspectRatio: ratio }}>
         <Image src={src} alt={alt} fill sizes="480px" style={{ objectFit: "cover" }} />
-        {tag ? (
+        {plain ? null : tag ? (
           <div className={`${p.badge} ${p.tag}`}>{tag}</div>
         ) : (
           <>
@@ -188,9 +190,9 @@ export default function PlaygroundSlide() {
             for Google Ads and Meta.
           </p>
           <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
-            Includes special-date pieces, launch ads for new features and
+            Includes special-date pieces, launch ads and a Storyplai ad,
             <br />
-            the LG Channels release, and a Google Ads piece for Storyplai.
+            plus the App Store art and an internal trading cards campaign.
           </p>
 
           <div className={p.stats}>
@@ -272,6 +274,53 @@ export default function PlaygroundSlide() {
               tag="LG Channels"
               ratio={2212 / 1064}
             />
+          </div>
+
+          {/* Panel 4: App Store */}
+          <div className={s.panel} style={panelStyle(3)}>
+            <div className={s.label} style={{ left: 735, top: 70 }}>
+              App Store, version 1.0 and 2.0
+            </div>
+            <GoogleAd
+              src="/work/playground-campaigns/appstore-v1.jpg"
+              alt="App Store art, version 1.0: app icon, home screen, store listing and screenshots for Playground TV"
+              left={735}
+              top={120}
+              rotate={-2}
+              z={1}
+              plain
+              ratio={1530 / 960}
+            />
+            <GoogleAd
+              src="/work/playground-campaigns/appstore-v2.jpg"
+              alt="App Store art, version 2.0: new app icon, home screen, store listing and screenshots for Playground TV"
+              left={790}
+              top={400}
+              rotate={2}
+              z={2}
+              plain
+              ratio={1530 / 960}
+            />
+          </div>
+
+          {/* Panel 5: trading cards */}
+          <div className={s.panel} style={panelStyle(4)}>
+            <div className={s.label} style={{ left: 735, top: 190 }}>
+              Internal campaign: trading cards
+            </div>
+            <GoogleAd
+              src="/work/playground-campaigns/trading-cards.jpg"
+              alt="Trading cards of Playground TV team members drawn as superheroes, including a card for Carlos Lara, Art Director"
+              left={735}
+              top={236}
+              rotate={-2}
+              z={1}
+              plain
+              ratio={1400 / 736}
+            />
+            <div className={s.label} style={{ left: 735, top: 540 }}>
+              Each employee, a superhero.
+            </div>
           </div>
         </div>
       </div>
