@@ -252,6 +252,19 @@ export default function LafayetteSlide() {
               aria-label="Watch the campaign video on YouTube"
             >
               <Image src="/work/lafayette-legado/video-horizontal.jpg" alt="Video frame: two Lafayette team members at a textile machine, with the subtitle Somos los ojos del cliente en la empresa" fill sizes="500px" style={{ objectFit: "cover" }} />
+              <div className={s.play} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#262626">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+            </a>
+            <a
+              className={s.watch}
+              href="https://www.youtube.com/watch?v=d4xv4kJzzYo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Click to watch the video
             </a>
           </div>
 

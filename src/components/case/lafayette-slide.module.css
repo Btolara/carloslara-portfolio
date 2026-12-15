@@ -2,12 +2,13 @@
   position: relative;
   width: 100%;
   background: #fff;
+  overflow-x: clip;
 }
 
 .sticky {
   position: sticky;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .stage {
@@ -21,7 +22,7 @@
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
   letter-spacing: -0.025em;
   transform-origin: top left;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .abs {
@@ -363,4 +364,36 @@
   .fadeB {
     opacity: 0;
   }
+}
+
+.watch {
+  position: absolute;
+  left: 982px;
+  top: 540px;
+  transform: translateX(-50%) rotate(-2deg);
+  font-size: 17.9px;
+  line-height: 22px;
+  color: #d92b2b;
+  white-space: nowrap;
+  text-decoration: none;
+  pointer-events: var(--pe, none);
+}
+
+.watch:hover {
+  text-decoration: underline;
+}
+
+.play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 18px rgba(10, 10, 10, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
