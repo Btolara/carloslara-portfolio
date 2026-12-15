@@ -5,9 +5,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./lafayette-slide.module.css";
 
 const STAGE_W = 1280;
-const STAGE_H = 720;
+const STAGE_H = 734;
 const PANELS = 3;
-const RISE = 140;
+const NEAR = 0.7;
+const ABOVE = 385;
+const BELOW = 430;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -132,14 +134,24 @@ export default function LafayetteSlide() {
     };
   }, []);
 
+  const smooth = (x: number) => {
+    const k = clamp(x);
+    return k * k * (3 - 2 * k);
+  };
+  const base = Math.floor(t);
+  const te = base + smooth((t - base - 0.2) / 0.6);
+
   const panelStyle = (i: number): CSSProperties => {
-    const enter = i === 0 ? 1 : clamp(t - (i - 1));
-    const exit = clamp(t - i);
+    const p = clamp(i - te, -1, 1);
+    const far = Math.max(0, Math.abs(i - te) - 1);
+    const a = Math.abs(p);
+    const ty = p < 0 ? p * ABOVE : p * BELOW;
     return {
-      opacity: enter * (1 - exit),
-      transform: `translateY(${(1 - enter) * RISE - exit * RISE}px)`,
-      zIndex: i + 1,
-    };
+      opacity: clamp((1 - 0.7 * a) * (1 - far)),
+      transform: `translateY(${ty}px) scale(${1 - (1 - NEAR) * a})`,
+      zIndex: Math.round(10 - a * 5),
+      "--pe": a < 0.5 ? "auto" : "none",
+    } as CSSProperties;
   };
 
   const h = STAGE_H * scale;
@@ -163,51 +175,77 @@ export default function LafayetteSlide() {
           </h1>
           <p className={`${s.abs} ${s.subtitle}`}>“A legacy we weave together”</p>
 
-          <p className={`${s.abs} ${s.body}`} style={{ top: 380 }}>
+          <p className={`${s.abs} ${s.body}`} style={{ top: 332 }}>
             A legacy that goes back more than 80 years, and that everyone
             <br />
             in the production chain keeps weaving, from the first supplier to
             <br />
             the final buyer.
           </p>
-          <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
+          <p className={`${s.abs} ${s.body}`} style={{ top: 427 }}>
             My role: concept, art direction of the campaign and creation of
             <br />
             the pieces for each platform.
           </p>
-          <p className={`${s.abs} ${s.body}`} style={{ top: 551 }}>
+          <p className={`${s.abs} ${s.body}`} style={{ top: 498 }}>
             Ran as paid social on Meta across several Latin American
             <br />
             markets, and on Google Ads.
           </p>
 
-          <div className={`${s.abs} ${s.stat}`} style={{ left: 96 }}>14 countries</div>
-          <div className={`${s.abs} ${s.stat}`} style={{ left: 237 }}>9 months</div>
-          <div className={`${s.abs} ${s.stat}`} style={{ left: 361 }}>5x+ ROI</div>
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 256 }}>14 countries</div>
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 394 }}>9 months</div>
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 513 }}>5x+ ROI</div>
 
           {/* Panel 1: testimonial videos */}
           <div className={s.panel} style={panelStyle(0)}>
-            <div className={s.label} style={{ left: 718, top: 134 }}>
-              Testimonial videos with the people involved in the process
+            <div className={`${s.label} ${s.labelC}`} style={{ left: 982, top: 169 }}>
+              Testimonial videos from the people involved
             </div>
-            <div className={`${s.photo} ${s.card}`} style={{ left: 705, top: 196, width: 162, height: 294 }}>
+            <div className={`${s.photo} ${s.card}`} style={{ left: 705, top: 218, width: 162, height: 294 }}>
               <Image src="/work/lafayette-legado/testimonial-giovanny.jpg" alt="Testimonial video frame: Giovanny Acosta, Supply Chain Deputy Manager" fill sizes="200px" style={{ objectFit: "cover" }} />
             </div>
-            <div className={`${s.photo} ${s.card}`} style={{ left: 881, top: 186, width: 181, height: 330, zIndex: 2 }}>
+            <div className={`${s.photo} ${s.card}`} style={{ left: 881, top: 208, width: 181, height: 330, zIndex: 2 }}>
               <Image src="/work/lafayette-legado/testimonial-blanca.jpg" alt="Testimonial video frame: Blanca Ruth Duero, store manager" fill sizes="220px" style={{ objectFit: "cover" }} />
             </div>
-            <div className={`${s.photo} ${s.card}`} style={{ left: 1076, top: 201, width: 162, height: 294 }}>
+            <div className={`${s.photo} ${s.card}`} style={{ left: 1076, top: 223, width: 162, height: 294 }}>
               <Image src="/work/lafayette-legado/process-machine.jpg" alt="Video frame: two Lafayette team members checking a textile machine" fill sizes="200px" style={{ objectFit: "cover" }} />
             </div>
           </div>
 
-          {/* Panel 2: process video */}
+          {/* Panel 2: Instagram carousels */}
           <div className={s.panel} style={panelStyle(1)}>
-            <div className={s.label} style={{ left: 719, top: 156 }}>
+            <div className={s.label} style={{ left: 735, top: 142 }}>
+              Instagram carousels
+            </div>
+            <Post
+              label="Instagram carousel mockup on product quality: five slides that advance slowly"
+              kind="sa"
+              left={980}
+              top={162}
+              rotate={9}
+              delay={2.2}
+              z={1}
+            />
+            <Post
+              label="Instagram carousel mockup on how Lafayette overcame the supply crisis from 2020 to 2023: five slides that advance slowly"
+              kind="sb"
+              left={737}
+              top={218}
+              rotate={-8}
+              delay={0}
+              z={2}
+            />
+          </div>
+
+          {/* Panel 3: process video */}
+          <div className={s.panel} style={panelStyle(2)}>
+            <div className={`${s.label} ${s.labelC}`} style={{ left: 982, top: 165 }}>
               Process videos for Meta and YouTube
             </div>
             <a
               className={`${s.photo} ${s.video}`}
+              style={{ transform: "rotate(-2deg)" }}
               href="https://www.youtube.com/watch?v=d4xv4kJzzYo"
               target="_blank"
               rel="noopener noreferrer"
@@ -220,31 +258,6 @@ export default function LafayetteSlide() {
                 <Image src="/work/lafayette-legado/process-lab.jpg" alt="Video frame: textile assurance laboratory with a microscope" fill sizes="500px" style={{ objectFit: "cover", objectPosition: "50% 38%" }} />
               </div>
             </a>
-          </div>
-
-          {/* Panel 3: Instagram carousels */}
-          <div className={s.panel} style={panelStyle(2)}>
-            <div className={s.label} style={{ left: 829, top: 104 }}>
-              Instagram carousels
-            </div>
-            <Post
-              label="Instagram carousel mockup on product quality: five slides that advance slowly"
-              kind="sa"
-              left={963}
-              top={166}
-              rotate={9}
-              delay={2.2}
-              z={1}
-            />
-            <Post
-              label="Instagram carousel mockup on how Lafayette overcame the supply crisis from 2020 to 2023: five slides that advance slowly"
-              kind="sb"
-              left={722}
-              top={222}
-              rotate={-8}
-              delay={0}
-              z={2}
-            />
           </div>
 
           <Image

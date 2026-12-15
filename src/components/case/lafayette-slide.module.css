@@ -15,7 +15,7 @@
   left: 0;
   top: 0;
   width: 1280px;
-  height: 720px;
+  height: 734px;
   background: #fff;
   color: #262626;
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
@@ -30,29 +30,30 @@
 
 .topline {
   left: 68px;
-  top: 94px;
-  font-size: 19.2px;
+  top: 57px;
+  line-height: 20px;
+  font-size: 16.64px;
   color: #6b6862;
 }
 
 .title {
   left: 87px;
-  top: 142px;
+  top: 103px;
   margin: 0;
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 66.5px;
-  line-height: 79.8px;
+  font-size: 64px;
+  line-height: 76.8px;
   font-weight: 800;
   color: #26262b;
 }
 
 .subtitle {
-  left: 90px;
-  top: 306px;
+  left: 89px;
+  top: 260px;
   margin: 0;
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 36.3px;
-  line-height: 43.5px;
+  font-size: 33.7px;
+  line-height: 41px;
   font-style: italic;
   font-weight: 400;
   color: #404040;
@@ -62,22 +63,23 @@
   left: 96px;
   margin: 0;
   white-space: nowrap;
-  font-size: 19.2px;
-  line-height: 24.3px;
+  font-size: 16.64px;
+  line-height: 23.4px;
   font-weight: 400;
   color: #3a3935;
 }
 
 .stat {
-  top: 638px;
-  font-size: 19.2px;
+  top: 628px;
+  line-height: 20px;
+  font-size: 16.64px;
   color: #d92b2b;
 }
 
 .sticker {
-  right: 28px;
-  bottom: 14px;
-  width: 235px;
+  left: 14px;
+  top: 553px;
+  width: 232px;
   height: auto;
   display: block;
 }
@@ -87,14 +89,21 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  transform-origin: 982px 373px;
   will-change: transform, opacity;
 }
 
 .label {
   position: absolute;
-  font-size: 18px;
+  font-size: 17.9px;
+  line-height: 22px;
   color: #d92b2b;
   white-space: nowrap;
+}
+
+.labelC {
+  transform: translateX(-50%);
+  text-align: center;
 }
 
 .ph {
@@ -122,7 +131,7 @@
   width: 494px;
   height: 300px;
   border-radius: 48px;
-  pointer-events: auto;
+  pointer-events: var(--pe, none);
   text-decoration: none;
   box-shadow: 0 12px 28px rgba(10, 10, 10, 0.14);
 }
