@@ -1,87 +1,144 @@
-.stage {
+.section {
   position: relative;
-  width: 1280px;
-  height: 800px;
-  box-sizing: border-box;
-  padding: 48px 56px;
-  background: #f5f4f0;
-  color: #0a0a0a;
-  font-family: var(--font-tasa), Helvetica, Arial, sans-serif;
+  width: 100%;
+  background: #fff;
+}
+
+.sticky {
+  position: sticky;
+  width: 100%;
   overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 720px;
+  background: #fff;
+  color: #262626;
+  font-family: var(--font-tasa), Helvetica, Arial, sans-serif;
   transform-origin: top left;
+  overflow: hidden;
+}
+
+.abs {
+  position: absolute;
 }
 
 .topline {
-  font-size: 14px;
-  color: #55534e;
-}
-
-.text {
-  position: absolute;
-  left: 56px;
-  top: 108px;
-  width: 470px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.title {
-  margin: 0;
-  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 50px;
-  line-height: 1.08;
-  font-weight: 588;
-  letter-spacing: -0.02em;
-}
-
-.subtitle {
-  margin: 0;
-  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 22px;
-  line-height: 1.3;
-  font-weight: 450;
+  left: 68px;
+  top: 94px;
+  font-size: 18px;
   color: #6b6862;
 }
 
-.body {
+.title {
+  left: 87px;
+  top: 142px;
   margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.muted {
-  color: #55534e;
-}
-
-.stats {
-  display: flex;
-  gap: 40px;
-  margin-top: 8px;
-  padding-top: 16px;
-  border-top: 1px solid #d8d6cf;
-}
-
-.num {
   font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
-  font-size: 32px;
+  font-size: 62px;
+  line-height: 80px;
   font-weight: 588;
-  color: #b31919;
+  letter-spacing: -0.015em;
+  color: #262626;
 }
 
-.lbl {
-  font-size: 13px;
-  color: #55534e;
+.subtitle {
+  left: 90px;
+  top: 306px;
+  margin: 0;
+  font-family: var(--font-montserrat), Helvetica, Arial, sans-serif;
+  font-size: 30px;
+  line-height: 40px;
+  font-style: italic;
+  font-weight: 450;
+  color: #4a4944;
 }
 
+.body {
+  left: 96px;
+  width: 590px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  color: #3a3935;
+}
+
+.stat {
+  top: 638px;
+  font-size: 18px;
+  color: #d92b2b;
+}
+
+.sticker {
+  right: 28px;
+  bottom: 14px;
+  width: 235px;
+  height: auto;
+  display: block;
+}
+
+/* Right-hand panels */
+.panel {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.label {
+  position: absolute;
+  font-size: 18px;
+  color: #d92b2b;
+  white-space: nowrap;
+}
+
+.ph {
+  position: absolute;
+  background: linear-gradient(160deg, #dcdad5, #c9c7c1);
+  color: #6b6862;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.card {
+  border-radius: 24px;
+  box-shadow: 0 10px 24px rgba(10, 10, 10, 0.12);
+}
+
+.video {
+  left: 719px;
+  top: 218px;
+  width: 494px;
+  height: 300px;
+  border-radius: 48px;
+  pointer-events: auto;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(10, 10, 10, 0.14);
+}
+
+.video:hover {
+  color: #d92b2b;
+}
+
+/* Instagram post mockups */
 .post {
   position: absolute;
-  width: 250px;
+  width: 240px;
   background: #fff;
   border: 1px solid #e6e4dd;
-  border-radius: 22px;
+  border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 18px 36px rgba(10, 10, 10, 0.16);
+  box-shadow: 0 18px 36px rgba(10, 10, 10, 0.18);
 }
 
 .postHead {
@@ -89,20 +146,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 12px;
+  padding: 0 14px;
 }
 
 .avatar {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: #b31919;
+  background: #d92b2b;
 }
 
 .handle {
   font-size: 12px;
   font-weight: 500;
   line-height: 1.1;
+  color: #262626;
 }
 
 .sponsored {
@@ -112,20 +170,20 @@
 }
 
 .media {
-  width: 250px;
-  height: 250px;
+  width: 240px;
+  height: 240px;
   overflow: hidden;
 }
 
 .track {
   display: flex;
-  width: 1500px;
-  animation: step 18s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  width: 1440px;
+  animation: step 22s cubic-bezier(0.45, 0, 0.2, 1) infinite;
 }
 
 .sl {
-  width: 250px;
-  height: 250px;
+  width: 240px;
+  height: 240px;
   flex: none;
   background-size: 500% 100%;
   background-repeat: no-repeat;
@@ -156,11 +214,15 @@
 }
 
 .postFoot {
-  height: 56px;
+  height: 90px;
+  padding: 12px 14px 0;
+  box-sizing: border-box;
+}
+
+.footRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
 }
 
 .icons {
@@ -178,102 +240,50 @@
   height: 6px;
   border-radius: 50%;
   background: #d1cfc8;
-  animation: dotOn 18s linear infinite;
+  animation: dotOn 22s linear infinite;
 }
 
 .dot0 {
-  background: #0a0a0a;
+  background: #262626;
 }
 
-.caption {
-  position: absolute;
-  left: 556px;
-  top: 510px;
-  font-size: 12px;
-  color: #55534e;
-}
-
-.slot {
-  position: absolute;
-  left: 556px;
-  top: 538px;
-  width: 260px;
-  aspect-ratio: 16 / 9;
-  background: #e9e7e1;
-  color: #5f5e58;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.link {
-  position: absolute;
-  left: 556px;
-  top: 696px;
-  font-size: 13px;
-  color: #0a0a0a;
-}
-
-.link:hover {
-  color: #b31919;
-}
-
-.sticker {
-  position: absolute;
-  right: 16px;
-  bottom: 40px;
-  width: 320px;
-  height: auto;
-  display: block;
-}
-
-.footLeft {
-  position: absolute;
-  left: 56px;
-  bottom: 40px;
-  font-size: 13px;
-  color: #55534e;
-}
-
-.footNum {
-  position: absolute;
-  left: 556px;
-  bottom: 40px;
-  font-size: 13px;
-  color: #55534e;
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e6e4dd;
+  margin-top: 8px;
 }
 
 @keyframes step {
   0%,
-  16.667% {
+  13.636% {
     transform: translateX(0);
   }
   20%,
-  36.667% {
-    transform: translateX(-250px);
+  33.636% {
+    transform: translateX(-240px);
   }
   40%,
-  56.667% {
-    transform: translateX(-500px);
+  53.636% {
+    transform: translateX(-480px);
   }
   60%,
-  76.667% {
-    transform: translateX(-750px);
+  73.636% {
+    transform: translateX(-720px);
   }
   80%,
-  96.667% {
-    transform: translateX(-1000px);
+  93.636% {
+    transform: translateX(-960px);
   }
   100% {
-    transform: translateX(-1250px);
+    transform: translateX(-1200px);
   }
 }
 
 @keyframes dotOn {
   0%,
   19.9% {
-    background: #0a0a0a;
+    background: #262626;
   }
   20%,
   100% {

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className={`${montserrat.variable} ${tasa.variable} min-h-screen bg-[#F5F4F0]`}>
+    <main className={`${montserrat.variable} ${tasa.variable} min-h-screen bg-white`}>
       <LafayetteSlide />
     </main>
   );

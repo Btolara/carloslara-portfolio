@@ -1,22 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./lafayette-slide.module.css";
 
 const STAGE_W = 1280;
-const STAGE_H = 800;
+const STAGE_H = 720;
+const PANELS = 3;
+const RISE = 140;
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
 function Icons() {
   return (
     <div className={s.icons} aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="1.8">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" strokeWidth="1.8">
         <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />
       </svg>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="1.8">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" strokeWidth="1.8">
         <path d="M5 18l-1 3 4-1.5A8 8 0 1 0 5 18z" />
       </svg>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="1.8">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#262626" strokeWidth="1.8">
         <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />
       </svg>
     </div>
@@ -30,7 +34,7 @@ function Dots({ delay }: { delay: number }) {
         <div
           key={i}
           className={i === 0 ? `${s.dot} ${s.dot0}` : s.dot}
-          style={{ animationDelay: `${delay + i * 3.6}s` }}
+          style={{ animationDelay: `${delay + i * 4.4}s` }}
         />
       ))}
     </div>
@@ -41,14 +45,18 @@ function Post({
   label,
   kind,
   left,
+  top,
   rotate,
   delay,
+  z,
 }: {
   label: string;
   kind: "sa" | "sb";
   left: number;
+  top: number;
   rotate: number;
   delay: number;
+  z: number;
 }) {
   const slides = ["p0", "p1", "p2", "p3", "p4", "p0"] as const;
   return (
@@ -56,7 +64,7 @@ function Post({
       className={s.post}
       role="img"
       aria-label={label}
-      style={{ left, top: 127, transform: `rotate(${rotate}deg)` }}
+      style={{ left, top, transform: `rotate(${rotate}deg)`, zIndex: z }}
     >
       <div className={s.postHead}>
         <div className={s.avatar} />
@@ -74,94 +82,169 @@ function Post({
         </div>
       </div>
       <div className={s.postFoot}>
-        <Icons />
-        <Dots delay={delay} />
-        <div style={{ width: 62 }} />
+        <div className={s.footRow}>
+          <Icons />
+          <Dots delay={delay} />
+          <div style={{ width: 62 }} />
+        </div>
+        <div className={s.bar} style={{ width: "80%" }} />
+        <div className={s.bar} style={{ width: "55%" }} />
       </div>
     </div>
   );
 }
 
 export default function LafayetteSlide() {
-  const ref = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const [scale, setScale] = useState(1);
+  const [t, setT] = useState(0);
 
   useEffect(() => {
-    const el = ref.current;
+    const el = sectionRef.current;
     if (!el) return;
     const ro = new ResizeObserver(() => setScale(el.clientWidth / STAGE_W));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
 
-  return (
-    <div ref={ref} style={{ width: "100%", height: STAGE_H * scale, overflow: "hidden" }}>
-      <div className={s.stage} style={{ transform: `scale(${scale})` }}>
-        <div className={s.topline}>Lafayette - digital campaign - 2024</div>
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const h = STAGE_H * (el.clientWidth / STAGE_W);
+      const stickyTop = Math.max(0, (window.innerHeight - h) / 2);
+      const rect = el.getBoundingClientRect();
+      const range = Math.max(1, rect.height - h);
+      setT(clamp((stickyTop - rect.top) / range) * (PANELS - 1));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    raf = requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
-        <div className={s.text}>
-          <h1 className={s.title}>Un legado que tejemos juntos</h1>
-          <p className={s.subtitle}>A legacy we weave together</p>
-          <p className={`${s.body} ${s.muted}`} style={{ marginTop: 8 }}>
+  const panelStyle = (i: number): CSSProperties => {
+    const enter = i === 0 ? 1 : clamp(t - (i - 1));
+    const exit = clamp(t - i);
+    return {
+      opacity: enter * (1 - exit),
+      transform: `translateY(${(1 - enter) * RISE - exit * RISE}px)`,
+      zIndex: i + 1,
+    };
+  };
+
+  const h = STAGE_H * scale;
+
+  return (
+    <section
+      ref={sectionRef}
+      className={s.section}
+      style={{ height: `calc(${h}px + ${(PANELS - 1) * 80}vh)` }}
+    >
+      <div
+        className={s.sticky}
+        style={{ height: h, top: `max(0px, calc((100vh - ${h}px) / 2))` }}
+      >
+        <div className={s.stage} style={{ transform: `scale(${scale})` }}>
+          <div className={`${s.abs} ${s.topline}`}>Lafayette - digital campaign - 2024</div>
+          <h1 className={`${s.abs} ${s.title}`}>
+            Un legado que
+            <br />
+            tejemos juntos
+          </h1>
+          <p className={`${s.abs} ${s.subtitle}`}>“A legacy we weave together”</p>
+
+          <p className={`${s.abs} ${s.body}`} style={{ top: 380 }}>
             A legacy that goes back more than 80 years, and that everyone in the production chain keeps weaving,
             from the first supplier to the final buyer.
           </p>
-          <p className={s.body}>
+          <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
             My role: concept, art direction of the campaign and creation of the pieces for each platform.
           </p>
-          <p className={`${s.body} ${s.muted}`}>
+          <p className={`${s.abs} ${s.body}`} style={{ top: 551 }}>
             Ran as paid social on Meta across several Latin American markets, and on Google Ads.
           </p>
-          <div className={s.stats}>
-            <div>
-              <div className={s.num}>14</div>
-              <div className={s.lbl}>countries</div>
+
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 96 }}>14 countries</div>
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 237 }}>9 months</div>
+          <div className={`${s.abs} ${s.stat}`} style={{ left: 361 }}>5x+ ROI</div>
+
+          {/* Panel 1: testimonial videos */}
+          <div className={s.panel} style={panelStyle(0)}>
+            <div className={s.label} style={{ left: 718, top: 134 }}>
+              Videos testimonios personas involucradas en el proceso
             </div>
-            <div>
-              <div className={s.num}>9</div>
-              <div className={s.lbl}>months</div>
+            <div className={`${s.ph} ${s.card}`} style={{ left: 705, top: 196, width: 162, height: 294 }}>
+              Testimonial frame
             </div>
-            <div>
-              <div className={s.num}>5x+</div>
-              <div className={s.lbl}>purchases recovered vs. investment</div>
+            <div className={`${s.ph} ${s.card}`} style={{ left: 881, top: 186, width: 181, height: 330, zIndex: 2 }}>
+              Testimonial frame
+            </div>
+            <div className={`${s.ph} ${s.card}`} style={{ left: 1076, top: 201, width: 162, height: 294 }}>
+              Testimonial frame
             </div>
           </div>
+
+          {/* Panel 2: process video */}
+          <div className={s.panel} style={panelStyle(1)}>
+            <div className={s.label} style={{ left: 719, top: 156 }}>
+              Videos testimonios procesos para meta y youtube
+            </div>
+            <a
+              className={`${s.ph} ${s.video}`}
+              href="https://www.youtube.com/watch?v=d4xv4kJzzYo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Video frame at 0:39. Click to watch on YouTube
+            </a>
+          </div>
+
+          {/* Panel 3: Instagram carousels */}
+          <div className={s.panel} style={panelStyle(2)}>
+            <div className={s.label} style={{ left: 829, top: 104 }}>
+              Carruseles para instagram
+            </div>
+            <Post
+              label="Instagram carousel mockup on product quality: five slides that advance slowly"
+              kind="sa"
+              left={963}
+              top={166}
+              rotate={9}
+              delay={2.2}
+              z={1}
+            />
+            <Post
+              label="Instagram carousel mockup on how Lafayette overcame the supply crisis from 2020 to 2023: five slides that advance slowly"
+              kind="sb"
+              left={722}
+              top={222}
+              rotate={-8}
+              delay={0}
+              z={2}
+            />
+          </div>
+
+          <Image
+            className={`${s.abs} ${s.sticker}`}
+            style={{ zIndex: 10 }}
+            src="/work/lafayette-legado/sticker-campaign.webp"
+            width={757}
+            height={600}
+            alt="Campaign sticker: three Lafayette team members with a blue fabric ribbon and the text Un legado que tejemos juntos"
+            priority
+          />
         </div>
-
-        <Post
-          label="Instagram carousel mockup on product quality: five slides that advance every three seconds"
-          kind="sa"
-          left={615}
-          rotate={-15}
-          delay={0}
-        />
-        <Post
-          label="Instagram carousel mockup on how Lafayette overcame the supply crisis from 2020 to 2023: five slides that advance every three seconds"
-          kind="sb"
-          left={965}
-          rotate={15}
-          delay={1.8}
-        />
-
-        <div className={s.caption}>Instagram carousel mockups, 5 slides each, paid on Meta</div>
-
-        <div className={s.slot}>Video frame at 0:39</div>
-        <a className={s.link} href="https://www.youtube.com/watch?v=d4xv4kJzzYo" target="_blank" rel="noopener noreferrer">
-          Watch the campaign video on YouTube
-        </a>
-
-        <Image
-          className={s.sticker}
-          src="/work/lafayette-legado/sticker-campaign.webp"
-          width={757}
-          height={600}
-          alt="Campaign sticker: three Lafayette team members with a blue fabric ribbon and the text Un legado que tejemos juntos"
-          priority
-        />
-
-        <div className={s.footLeft}>Carlos Lara</div>
-        <div className={s.footNum}>1</div>
       </div>
-    </div>
+    </section>
   );
 }
