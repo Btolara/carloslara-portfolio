@@ -7,7 +7,7 @@ import p from "./playground-slide.module.css";
 
 const STAGE_W = 1280;
 const STAGE_H = 734;
-const PANELS = 2;
+const PANELS = 3;
 const NEAR = 0.7;
 const ABOVE = 540;
 const BELOW = 540;
@@ -21,6 +21,8 @@ function GoogleAd({
   top,
   rotate,
   z,
+  tag,
+  ratio = 1200 / 628,
 }: {
   src: string;
   alt: string;
@@ -28,16 +30,24 @@ function GoogleAd({
   top: number;
   rotate: number;
   z: number;
+  tag?: string;
+  ratio?: number;
 }) {
   return (
     <div className={p.ad} style={{ left, top, transform: `rotate(${rotate}deg)`, zIndex: z }}>
-      <div className={p.adImg}>
+      <div className={p.adImg} style={{ aspectRatio: ratio }}>
         <Image src={src} alt={alt} fill sizes="480px" style={{ objectFit: "cover" }} />
-        <div className={p.badge}>Ad</div>
-        <div className={p.adIcons} aria-hidden="true">
-          <div className={p.adIcon}>i</div>
-          <div className={p.adIcon}>×</div>
-        </div>
+        {tag ? (
+          <div className={`${p.badge} ${p.tag}`}>{tag}</div>
+        ) : (
+          <>
+            <div className={p.badge}>Ad</div>
+            <div className={p.adIcons} aria-hidden="true">
+              <div className={p.adIcon}>i</div>
+              <div className={p.adIcon}>×</div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -178,9 +188,9 @@ export default function PlaygroundSlide() {
             for Google Ads and Meta.
           </p>
           <p className={`${s.abs} ${s.body}`} style={{ top: 478 }}>
-            Includes special-date pieces such as Valentine’s Day and
+            Includes special-date pieces, launch ads for new features and
             <br />
-            Women’s History Month, plus a Google Ads piece for Storyplai.
+            the LG Channels release, and a Google Ads piece for Storyplai.
           </p>
 
           <div className={p.stats}>
@@ -234,6 +244,33 @@ export default function PlaygroundSlide() {
               top={410}
               rotate={2}
               z={2}
+            />
+          </div>
+
+          {/* Panel 3: launch ads */}
+          <div className={s.panel} style={panelStyle(2)}>
+            <div className={s.label} style={{ left: 735, top: 86 }}>
+              Launch ads: new features and LG Channels
+            </div>
+            <GoogleAd
+              src="/work/playground-campaigns/launch-features.jpg"
+              alt="Launch ad for new features: Playground TV, Cartoons for bilingual kids, shown on two phone screens"
+              left={735}
+              top={128}
+              rotate={-2}
+              z={1}
+              tag="New features"
+              ratio={1024 / 500}
+            />
+            <GoogleAd
+              src="/work/playground-campaigns/launch-lg-channels.jpg"
+              alt="Launch ad for LG Channels: Learn and have fun for hours now on LG Channels, with a grid of cartoons on a TV screen"
+              left={790}
+              top={410}
+              rotate={2}
+              z={2}
+              tag="LG Channels"
+              ratio={2212 / 1064}
             />
           </div>
         </div>
