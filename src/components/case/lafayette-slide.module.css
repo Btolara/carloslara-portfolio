@@ -74,7 +74,7 @@
   top: 628px;
   line-height: 20px;
   font-size: 16.64px;
-  color: #d92b2b;
+  color: var(--accent, #d92b2b);
 }
 
 .sticker {
@@ -98,7 +98,7 @@
   position: absolute;
   font-size: 17.9px;
   line-height: 22px;
-  color: #d92b2b;
+  color: var(--accent, #d92b2b);
   white-space: nowrap;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .video:hover {
-  color: #d92b2b;
+  color: var(--accent, #d92b2b);
 }
 
 /* Instagram post mockups */
@@ -373,7 +373,7 @@
   transform: translateX(-50%) rotate(-2deg);
   font-size: 17.9px;
   line-height: 22px;
-  color: #d92b2b;
+  color: var(--accent, #d92b2b);
   white-space: nowrap;
   text-decoration: none;
   pointer-events: var(--pe, none);

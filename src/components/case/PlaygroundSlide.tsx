@@ -9,8 +9,8 @@ const STAGE_W = 1280;
 const STAGE_H = 734;
 const PANELS = 2;
 const NEAR = 0.7;
-const ABOVE = 385;
-const BELOW = 430;
+const ABOVE = 540;
+const BELOW = 540;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
@@ -158,7 +158,7 @@ export default function PlaygroundSlide() {
         className={s.sticky}
         style={{ height: h, top: `max(0px, calc((100vh - ${h}px) / 2))` }}
       >
-        <div className={s.stage} style={{ transform: `scale(${scale})` }}>
+        <div className={s.stage} style={{ transform: `scale(${scale})`, "--accent": "#571f90" } as CSSProperties}>
           <div className={`${s.abs} ${s.topline}`}>Playground TV - digital campaigns - 2021 to 2023</div>
           <h1 className={`${s.abs} ${s.title}`}>
             Cartoons that

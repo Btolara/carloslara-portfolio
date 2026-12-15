@@ -6,7 +6,7 @@
   gap: 40px;
   font-size: 16.64px;
   line-height: 20px;
-  color: #d92b2b;
+  color: var(--accent, #d92b2b);
   white-space: nowrap;
 }
 
