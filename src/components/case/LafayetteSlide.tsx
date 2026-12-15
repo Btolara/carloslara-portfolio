@@ -209,7 +209,7 @@ export default function LafayetteSlide() {
               <Image src="/work/lafayette-legado/testimonial-blanca.jpg" alt="Testimonial video frame: Blanca Ruth Duero, store manager" fill sizes="220px" style={{ objectFit: "cover" }} />
             </div>
             <div className={`${s.photo} ${s.card}`} style={{ left: 1076, top: 223, width: 162, height: 294 }}>
-              <Image src="/work/lafayette-legado/process-machine.jpg" alt="Video frame: two Lafayette team members checking a textile machine" fill sizes="200px" style={{ objectFit: "cover" }} />
+              <Image src="/work/lafayette-legado/process-lab.jpg" alt="Video frame: textile assurance laboratory with a microscope" fill sizes="200px" style={{ objectFit: "cover" }} />
             </div>
           </div>
 
@@ -251,12 +251,7 @@ export default function LafayetteSlide() {
               rel="noopener noreferrer"
               aria-label="Watch the campaign video on YouTube"
             >
-              <div className={`${s.fade} ${s.fadeA}`}>
-                <Image src="/work/lafayette-legado/process-innovation.jpg" alt="Video frame: innovation workshop with a whiteboard" fill sizes="500px" style={{ objectFit: "cover", objectPosition: "50% 22%" }} />
-              </div>
-              <div className={`${s.fade} ${s.fadeB}`}>
-                <Image src="/work/lafayette-legado/process-lab.jpg" alt="Video frame: textile assurance laboratory with a microscope" fill sizes="500px" style={{ objectFit: "cover", objectPosition: "50% 38%" }} />
-              </div>
+              <Image src="/work/lafayette-legado/video-horizontal.jpg" alt="Video frame: two Lafayette team members at a textile machine, with the subtitle Somos los ojos del cliente en la empresa" fill sizes="500px" style={{ objectFit: "cover" }} />
             </a>
           </div>
 
